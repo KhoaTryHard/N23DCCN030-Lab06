@@ -106,7 +106,7 @@ class QuorumTests(unittest.TestCase):
                 timeout=10,
             )
 
-        self.assertIn("PASS 7/7", run().stdout)
+        self.assertIn("PASS 8/8", run().stdout)
         self.assertEqual(run("demo", "--scenario", "all").returncode, 0)
         self.assertEqual(
             run("validate", "--n", "5", "--nr", "2", "--nw", "3").returncode, 2

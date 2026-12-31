@@ -29,7 +29,7 @@ def write(db, value):
 
 def read(db, expected):
     record, votes = db.get("name", reversed(db.replicas))
-    trace = " ".join(f"S{i}=v{r.version}" if r else f"S{i}=∅" for i, r in votes.items())
+    trace = " ".join(f"S{i}=v{r.version}" if r else f"S{i}=trống" for i, r in votes.items())
     print(f"GET name | {trace} -> {record}")
     check(record == expected)
 
@@ -85,6 +85,7 @@ SCENARIOS = {
     "read-heavy": lambda: policy_demo(Policy(5, 1, 5)),
     "balanced": lambda: policy_demo(Policy(5, 3, 3)),
     "write-heavy": lambda: policy_demo(Policy(5, 5, 3)),
+    "slide-38": lambda: reject(2, 2),
     "no-overlap": lambda: reject(2, 3),
     "no-majority": lambda: reject(4, 2),
     "two-down": lambda: failure_demo(2),
